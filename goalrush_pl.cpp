@@ -394,8 +394,15 @@ static void paintTable(Graphics& g, const TabCard& t) {
     drawText(g, mb, ff, 9.5f, FontStyleBold, fc, TBX + 14.f, fy, 200.f, TFH, StringAlignmentNear);
     drawText(g, L"LIVE TABLE", ff, 9.5f, FontStyleBold, fc, TW - 212.f, fy, 200.f, TFH, StringAlignmentFar);
 
-    // Premier League lion: overlaps the left edge of the table, with a white outline
-    Image* lion = loadImg(L"epl_badges\\premier_league_lion.png");
+    // league logo overlaps the left edge of the table, with a white outline
+    // league logo: Premier League lion by default, EFL competitions get their own logo
+    const wchar_t* logoPath = L"epl_badges\\premier_league_lion.png";
+    { std::wstring cu = upper(t.comp);
+      if (cu == L"CHAMPIONSHIP") logoPath = L"logos\\championship.png";
+      else if (cu == L"SKY BET ONE") logoPath = L"logos\\league_one.png";
+      else if (cu == L"SKY BET TWO") logoPath = L"logos\\league_two.png"; }
+    Image* lion = loadImg(logoPath);
+    if (!lion && logoPath[0] == L'l') lion = loadImg(L"epl_badges\\premier_league_lion.png");
     if (lion) {
         float w = (float)lion->GetWidth(), h = (float)lion->GetHeight();
         float sc = std::min(74.f / w, 92.f / h);
